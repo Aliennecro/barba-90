@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BARBA EN 90 DÍAS — TRANSFORMACIÓN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+<style>
+:root{
+  --bg:#050505; --accent:#cf1f1f; --muted:#bfb8ae; --maxw:1200px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:Manrope,system-ui}
+a{color:inherit}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:center/cover no-repeat;background-blend-mode:multiply;filter:grayscale(.96) contrast(.9)}
+.hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.75));mix-blend-mode:multiply}
+.hero .content{position:relative;z-index:4;text-align:center;padding:40px}
+
+/* TYPO */
+.kicker{font-weight:700;color:var(--muted);letter-spacing:2px;margin-bottom:12px;font-size:13px}
+.title{font-family:'Playfair Display',serif;color:var(--accent);font-weight:900;font-size:clamp(36px,7.6vw,96px);line-height:0.95;margin:0 0 12px;text-transform:uppercase}
+.lead{color:var(--muted);font-size:clamp(16px,2.3vw,20px);max-width:900px;margin:0 auto 22px}
+
+/* CTA */
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.btn{border-radius:999px;padding:14px 28px;font-weight:800;border:none;cursor:pointer}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#ff5a5a);color:#120303;box-shadow:0 18px 60px rgba(207,31,31,.16)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.06);color:var(--muted)}
+
+/* sections */
+.section{padding:72px 0}
+.h2{font-family:'Playfair Display',serif;font-size:clamp(24px,4.5vw,44px);margin:0 0 12px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* card */
+.card{background:#070707;border:1px solid rgba(255,255,255,.03);padding:22px;border-radius:12px;text-align:center}
+.card img{width:100%;height:290px;object-fit:cover;border-radius:8px}
+
+/* price block */
+.price-block{display:flex;flex-direction:column;gap:10px;align-items:center}
+.price{font-size:28px;color:var(--muted)}
+.price-current{font-weight:900;color:var(--accent);font-size:30px}
+
+/* fixed mobile CTA */
+.fixed{position:fixed;left:12px;right:12px;bottom:16px;z-index:1200;display:none}
+@media(max-width:900px){.fixed{display:block} .title{font-size:36px} .card img{height:210px}}
+
+/* footer */
+footer{padding:28px 0;text-align:center;color:#777}
+
+/* small tweaks */
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="bg" id="heroBg" style="background-image:url('hero.jpg')"></div>
+  <div class="overlay"></div>
+
+  <div class="content container">
+    <div class="kicker">SISTEMA PROBADO</div>
+    <h1 class="title">CONVERTÍ TU ROSTRO EN PODER</h1>
+    <p class="lead">De espectador a protagonista. Activá la barba que impone respeto — sistema de 90 días, directo y comprobado.</p>
+
+    <div class="cta-row">
+      <button class="btn btn-primary" id="buyMain">QUIERO EL MÉTODO — $6.500 ARS</button>
+      <button class="btn btn-ghost" id="previewBtn">VER LO QUE INCLUYE</button>
+    </div>
+
+    <div style="margin-top:12px" class="small">✔ Acceso inmediato · ✔ Garantía 30 días · ✔ Pago seguro</div>
+  </div>
+</section>
+
+<!-- TRANSFORM -->
+<section class="section">
+  <div class="container">
+    <div class="grid">
+      <div class="card">
+        <img src="portrait1.jpg" alt="">
+        <div style="margin-top:12px;font-weight:700">Antes</div>
+        <div class="small">Mirada sin presencia</div>
+      </div>
+      <div class="card">
+        <img src="portrait4.jpg" alt="">
+        <div style="margin-top:12px;font-weight:700">Después</div>
+        <div class="small">Presencia que impone</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT -->
+<section class="section" style="background:linear-gradient(180deg,transparent rgba(0,0,0,.03))">
+  <div class="container">
+    <h2 class="h2">Qué es</h2>
+    <p class="small" style="max-width:880px;margin:8px auto 18px">Un protocolo real de 90 días: rutinas, activadores naturales, nutrición estratégica y checklist semanal. Nada de humo — solo resultados medibles.</p>
+
+    <div class="grid">
+      <div class="card"><img src="portrait2.jpg" alt=""><div style="margin-top:10px;font-weight:700">Rutinas</div><div class="small">Acciones diarias, simples y efectivas</div></div>
+      <div class="card"><img src="portrait3.jpg" alt=""><div style="margin-top:10px;font-weight:700">Activadores</div><div class="small">Técnicas para estimular folículos</div></div>
+      <div class="card"><img src="portrait1.jpg" alt=""><div style="margin-top:10px;font-weight:700">Nutrición</div><div class="small">Alimentos que aceleran el crecimiento</div></div>
+      <div class="card"><img src="portrait4.jpg" alt=""><div style="margin-top:10px;font-weight:700">Plan</div><div class="small">Cronograma exacto de 90 días</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="section">
+  <div class="container" style="text-align:center">
+    <h2 class="h2">Lo que dicen</h2>
+    <div class="grid" style="margin-top:18px">
+      <div class="card"><div style="font-weight:800">“En 3 semanas mi rostro cambió”</div><div class="small" style="margin-top:10px">— Lucas, 34</div></div>
+      <div class="card"><div style="font-weight:800">“Me miran distinto”</div><div class="small" style="margin-top:10px">— Martín, 29</div></div>
+      <div class="card"><div style="font-weight:800">“No fue magia, fue método”</div><div class="small" style="margin-top:10px">— Diego, 40</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="section">
+  <div class="container" style="text-align:center">
+    <h2 class="h2">Acceso inmediato</h2>
+    <div class="price-block" style="margin-top:12px">
+      <div class="price"><span style="text-decoration:line-through;color:#777;margin-right:8px">$12.000</span><span class="price-current">$6.500 ARS</span></div>
+      <button class="btn btn-primary" id="buyPrice">COMPRAR AHORA</button>
+      <div class="small" style="margin-top:8px">Entrega digital inmediata luego del pago.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="section">
+  <div class="container" style="text-align:center">
+    <h2 class="h2">Garantía</h2>
+    <p class="small" style="max-width:700px;margin:8px auto 0">Si no ves cambios notables en 30 días, te devolvemos el dinero. Sin preguntas.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container small">© 2025 — BARBA EN 90 DÍAS</div>
+</footer>
+
+<!-- fixed mobile CTA -->
+<div class="fixed" style="pointer-events:none">
+  <button class="btn btn-primary" style="width:100%;pointer-events:auto" id="buyMobile">COMPRAR $6.500</button>
+</div>
+
+<!-- preview modal -->
+<div id="preview" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.76);z-index:2000;align-items:center;justify-content:center">
+  <div style="max-width:940px;margin:0 20px;background:#060606;padding:26px;border-radius:12px">
+    <h3 style="font-family:'Playfair Display',serif;margin:0 0 12px">Qué recibís</h3>
+    <ul style="color:var(--muted)">
+      <li>Plan completo de 90 días</li>
+      <li>Rutinas diarias + checklist</li>
+      <li>Activadores naturales y técnicas</li>
+      <li>Errores que frenan tu crecimiento</li>
+      <li>Soporte por e-mail</li>
+    </ul>
+    <div style="text-align:right;margin-top:16px"><button class="btn btn-primary" id="modalBuy">COMPRAR AHORA</button></div>
+  </div>
+</div>
+
+<script src="https://sdk.mercadopago.com/js/v2"></script>
+<script>
+/* CLIENT: uses serverless /api/create_preference to create MP preference (server must have secret) */
+const PUBLIC_KEY = 'YOUR_PUBLIC_KEY_HERE'; // reemplazá con tu Public Key (ok en frontend)
+const PRICE = 6500;
+
+const buyButtons = ['buyMain','buyPrice','buyMobile','modalBuy'];
+buyButtons.forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener('click', startCheckout);
+});
+document.getElementById('previewBtn').addEventListener('click', ()=>document.getElementById('preview').style.display='flex');
+document.getElementById('preview').addEventListener('click', e=>{ if(e.target===document.getElementById('preview')) document.getElementById('preview').style.display='none' });
+
+/* GSAP */
+window.addEventListener('load', ()=>{
+  gsap.from('.title',{y:40,opacity:0,duration:1});
+  gsap.from('.lead',{y:22,opacity:0,duration:.9,delay:.12});
+  gsap.to('#heroBg',{scale:1.06,duration:12,yoyo:true,repeat:-1,ease:'sine.inOut'});
+});
+
+/* Checkout flow */
+async function startCheckout(){
+  try{
+    buyButtons.forEach(id => { const b=document.getElementById(id); if(b){ b.disabled=true; b.textContent='Conectando...'; }});
+    const res = await fetch('/api/create_preference', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ title: 'BARBA EN 90 DÍAS - eBook', price: PRICE })
+    });
+    const data = await res.json();
+    if(!data.id) throw new Error('No preference id');
+    const mp = new MercadoPago(PUBLIC_KEY, { locale: 'es-AR' });
+    mp.checkout({ preference: { id: data.id } });
+  } catch(err){
+    console.error(err);
+    alert('Error al iniciar pago. Revisa backend o conexión.');
+    buyButtons.forEach(id => { const b=document.getElementById(id); if(b){ b.disabled=false; b.textContent='COMPRAR AHORA'; }});
+  }
+}
+</script>
+</body>
+</html>
